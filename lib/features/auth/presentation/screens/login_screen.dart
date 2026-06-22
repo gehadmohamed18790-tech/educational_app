@@ -1,8 +1,10 @@
 
+import 'package:educational_application/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:educational_application/features/auth/logic/cubit/auth_cubit.dart';
 import 'package:educational_application/features/auth/logic/cubit/auth_state.dart';
+// Importing HomeScreen to navigate to it on success
 
 import '../widgets/custom_text_field.dart';
 
@@ -23,10 +25,15 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: BlocConsumer<AuthCubit, AuthState>(
+        
         listener: (context, state) {
           if (state is AuthSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Success')),
+              const SnackBar(content: Text('Login Successful!')),
+            );
+            
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
             );
           } else if (state is AuthError) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -48,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Center(
                     child: Image.asset(
-                      'assets/book.avif',
+                      'assets/premium_photo-1713296255442-e9338f42aad8.avif',
                       height: 200,
                       fit: BoxFit.contain,
                     ),
@@ -63,24 +70,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(fontSize: 16, color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
-                  
-                  
                   CustomTextField(
                     controller: _usernameController,
                     hintText: 'Username',
                     prefixIcon: Icons.person_outline,
                   ),
-                  
                   const SizedBox(height: 16),
-                  
-                  
                   CustomTextField(
                     controller: _passwordController,
                     hintText: 'Password',
                     prefixIcon: Icons.lock_outline,
                     isPassword: true,
                   ),
-                  
                   const SizedBox(height: 12),
                   Row(
                     children: [
