@@ -1,9 +1,10 @@
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:educational_application/features/auth/logic/cubit/auth_cubit.dart';
 import 'package:educational_application/features/auth/logic/cubit/auth_state.dart';
+
+import '../widgets/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -62,25 +63,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(fontSize: 16, color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
-                  TextField(
+                  
+                  
+                  CustomTextField(
                     controller: _usernameController,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.person_outline),
-                      hintText: 'Username',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
+                    hintText: 'Username',
+                    prefixIcon: Icons.person_outline,
                   ),
+                  
                   const SizedBox(height: 16),
-                  TextField(
+                  
+                  
+                  CustomTextField(
                     controller: _passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.lock_outline),
-                      suffixIcon: const Icon(Icons.visibility_off_outlined),
-                      hintText: 'Password',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
+                    hintText: 'Password',
+                    prefixIcon: Icons.lock_outline,
+                    isPassword: true,
                   ),
+                  
                   const SizedBox(height: 12),
                   Row(
                     children: [
